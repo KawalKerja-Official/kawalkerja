@@ -1,0 +1,6 @@
+gradio>=5.0.0
+chromadb
+google-genai
+pypdf
+pillow
+python-docx
