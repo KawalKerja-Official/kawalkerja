@@ -372,7 +372,7 @@ with tab1:
           )
           pasal_rujukan = "\n\n---\n\n".join(sum(hasil["documents"], []))
 
-                   aturan_bhs = (
+          aturan_bhs = (
               "Write the ENTIRE response and formal letter in pure Legal"
               " English ONLY without Indonesian words. Do NOT translate 'Di"
               " Tempat' as 'Present' in the recipient address."
