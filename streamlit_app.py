@@ -372,25 +372,29 @@ with tab1:
           )
           pasal_rujukan = "\n\n---\n\n".join(sum(hasil["documents"], []))
 
-          aturan_bhs = (
+                   aturan_bhs = (
               "Write the ENTIRE response and formal letter in pure Legal"
-              " English ONLY without Indonesian words."
+              " English ONLY without Indonesian words. Do NOT translate 'Di"
+              " Tempat' as 'Present' in the recipient address."
               if "English" in bahasa
               else (
                   "Write in BILINGUAL format (Indonesian followed by English)."
                   if "Bilingual" in bahasa
                   else (
-                      "Gunakan Bahasa Indonesia hukum yang formal dan jelas."
+                      "Gunakan Bahasa Indonesia hukum yang baku, formal, dan"
+                      " bebas salah ketik."
                   )
               )
           )
           aturan_peran = (
-              "PERAN: PEKERJA/BURUH (lindungi hak pekerja; bandingkan Skenario"
-              " A PKWT vs Skenario B PKWTT jika kontrak >4-5 tahun)."
+              "PERAN: PEKERJA/BURUH (lindungi hak pekerja; bahas perbandingan"
+              " PKWT vs PKWTT HANYA jika kasus pengguna memang terkait kontrak"
+              " PKWT, jangan masukkan ke surat jika pengguna sudah karyawan"
+              " tetap/PKWTT)."
               if "Pekerja" in peran
               else (
-                  "PERAN: PENGUSAHA/HRD (fokus kepatuhan hukum & mitigasi"
-                  " risiko sanksi)."
+                  "PERAN: PENGUSAHA/HRD (fokus kepatuhan hukum, prosedur SP1-SP3"
+                  " / skorsing / PHK yang sah, & mitigasi risiko gugatan PHI)."
               )
           )
 
@@ -404,9 +408,9 @@ with tab1:
               " ===MULAI_SURAT=== dan ===AKHIR_SURAT=== (berhenti di kalimat"
               " penutup; JANGAN tulis tempat/tanggal/tanda"
               f" tangan).\n\nRIWAYAT:\n{konteks}\n{teks_pdf}\nPASAL"
-
               f" RUJUKAN:\n{pasal_rujukan}\n\nPERMINTAAN:\n{pertanyaan}"
           )
+
           resp = client.models.generate_content(
               model="gemini-3.5-flash-lite", contents=[prompt] + konten_kirim
           )
