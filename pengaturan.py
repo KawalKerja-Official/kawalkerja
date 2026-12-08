@@ -3,9 +3,11 @@ TAGLINE_WEB = (
     "Teman Diskusi Aturan Kerja, Hitung Pesangon, & Draf Surat Resmi"
 )
 EMAIL_ADMIN = "kawalkerja.offcial@gmail.com"
-LINK_GOOGLE_FORM = "https://forms.gle/ExXfLayPJnMh5bXg8"
+LINK_GOOGLE_FORM = "https://forms.gle"
 
 BATAS_TANYA_HARIAN = 8
+BATAS_GLOBAL_HARIAN = 250
+JEDA_ANTAR_TANYA_DETIK = 10
 MAKS_KARAKTER_PESAN = 1000
 
 IKLAN_ATAS_HTML = f"""
