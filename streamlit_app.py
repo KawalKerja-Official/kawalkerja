@@ -343,10 +343,12 @@ with tab1:
       " setelah dibaca):",
       type=["png", "jpg", "jpeg", "pdf"],
   )
-
-  for msg in st.session_state.riwayat:
-    with st.chat_message(msg["role"]):
-      st.markdown(msg["content"])
+    
+  wadah_chat = st.container()
+  with wadah_chat:
+    for msg in st.session_state.riwayat:
+      with st.chat_message(msg["role"]):
+        st.markdown(msg["content"])
 
   pertanyaan = st.chat_input(
       "Ketik pertanyaan aturan kerja atau minta buatkan draf surat..."
@@ -382,95 +384,99 @@ with tab1:
       rem_server["total_hari_ini"] += 1
       st.session_state.jumlah_tanya += 1
       st.session_state.riwayat.append({"role": "user", "content": pertanyaan})
-      with st.chat_message("user"):
-        st.markdown(pertanyaan)
+      with wadah_chat:
+        with st.chat_message("user"):
+          st.markdown(pertanyaan)
 
-      with st.chat_message("assistant"):
-        with st.spinner("Menganalisis pasal hukum ketenagakerjaan..."):
-          konteks = "\n".join([
-              f"{m['role']}: {m['content']}"
-              for m in st.session_state.riwayat[-6:]
-          ])
-          konten_kirim = []
-          teks_pdf = ""
-          if lampiran:
-            if lampiran.name.lower().endswith(".pdf"):
-              reader = PdfReader(lampiran)
-              teks_pdf = "\n".join(
-                  [p.extract_text() or "" for p in reader.pages[:5]]
-              )[:4000]
-            else:
-              konten_kirim.append(Image.open(lampiran))
+        with st.chat_message("assistant"):
+          with st.spinner("Menganalisis pasal hukum ketenagakerjaan..."):
+            konteks = "\n".join([
+                f"{m['role']}: {m['content']}"
+                for m in st.session_state.riwayat[-6:]
+            ])
+            konten_kirim = []
+            teks_pdf = ""
+            if lampiran:
+              if lampiran.name.lower().endswith(".pdf"):
+                reader = PdfReader(lampiran)
+                teks_pdf = "\n".join(
+                    [p.extract_text() or "" for p in reader.pages[:5]]
+                )[:4000]
+              else:
+                konten_kirim.append(Image.open(lampiran))
 
-          hasil = koleksi_final.query(
-              query_texts=[f"{konteks[-300:]} {pertanyaan} {teks_pdf[:300]}"],
-              n_results=12,
-          )
-          pasal_rujukan = "\n\n---\n\n".join(sum(hasil["documents"], []))
+            hasil = koleksi_final.query(
+                query_texts=[f"{konteks[-300:]} {pertanyaan} {teks_pdf[:300]}"],
+                n_results=12,
+            )
+            pasal_rujukan = "\n\n---\n\n".join(sum(hasil["documents"], []))
 
-          aturan_bhs = (
-              "Write the ENTIRE response and formal letter in pure Legal"
-              " English ONLY without Indonesian words. Do NOT translate 'Di"
-              " Tempat' as 'Present' in the recipient address."
-              if "English" in bahasa
-              else (
-                  "Write in BILINGUAL format (Indonesian followed by English)."
-                  if "Bilingual" in bahasa
-                  else (
-                      "Gunakan Bahasa Indonesia hukum yang baku, formal, dan"
-                      " bebas salah ketik."
-                  )
-              )
-          )
-          aturan_peran = (
-              "PERAN: PEKERJA/BURUH (lindungi hak pekerja; bahas perbandingan"
-              " PKWT vs PKWTT HANYA jika kasus pengguna memang terkait kontrak"
-              " PKWT, jangan masukkan ke surat jika pengguna sudah karyawan"
-              " tetap/PKWTT)."
-              if "Pekerja" in peran
-              else (
-                  "PERAN: PENGUSAHA/HRD (fokus kepatuhan hukum, prosedur SP1-SP3"
-                  " / skorsing / PHK yang sah, & mitigasi risiko gugatan PHI)."
-              )
-          )
+            aturan_bhs = (
+                "Write the ENTIRE response and formal letter in pure Legal"
+                " English ONLY without Indonesian words. Do NOT translate 'Di"
+                " Tempat' as 'Present' in the recipient address."
+                if "English" in bahasa
+                else (
+                    "Write in BILINGUAL format (Indonesian followed by"
+                    " English)."
+                    if "Bilingual" in bahasa
+                    else (
+                        "Gunakan Bahasa Indonesia hukum yang baku, formal, dan"
+                        " bebas salah ketik."
+                    )
+                )
+            )
+            aturan_peran = (
+                "PERAN: PEKERJA/BURUH (lindungi hak pekerja; bahas"
+                " perbandingan PKWT vs PKWTT HANYA jika kasus pengguna memang"
+                " terkait kontrak PKWT, jangan masukkan ke surat jika pengguna"
+                " sudah karyawan tetap/PKWTT)."
+                if "Pekerja" in peran
+                else (
+                    "PERAN: PENGUSAHA/HRD (fokus kepatuhan hukum, prosedur"
+                    " SP1-SP3 / skorsing / PHK yang sah, & mitigasi risiko"
+                    " gugatan PHI)."
+                )
+            )
 
-          prompt = (
-              "Kamu adalah Konsultan Hukum Ketenagakerjaan Indonesia di"
-              f" {NAMA_WEB}.\n{aturan_bhs}\n{aturan_peran}\nDASAR HUKUM: UU"
-              " No. 13 Tahun 2003 jo. UU No. 6 Tahun 2023 (Cipta Kerja),"
-              " Putusan MK No. 168/PUU-XXI/2023, dan PP No. 35 Tahun 2021"
-              " (gunakan isi pasal rujukan dari database, JANGAN mengarang"
-              " nomor UU yang belum disahkan dan JANGAN mengarang batas"
-              " minimal Uang Pisah jika tidak diatur PP/PKB).\nFORMAT ANGKA:"
-              " JANGAN gunakan simbol $ atau rumus LaTeX seperti \\frac;"
-              " tulis rumus dengan tanda biasa seperti (5/25) x Rp"
-              " 6.000.000.\nATURAN ALUR KONSULTASI:\n1. Jika pengguna HANYA"
-              " bertanya, curhat, atau meminta hitungan (BELUM meminta"
-              " dibuatkan surat/perjanjian/somasi/SP), JANGAN membuat surat"
-              " dan JANGAN memakai tag ===MULAI_SURAT===. Berikan penjelasan"
-              " hukum dan rincian hitungan yang jelas, lalu di kalimat paling"
-              " akhir tawarkan: 'Apakah Anda ingin saya buatkan draf surat"
-              " resminya dalam format Word (.docx)?'\n2. HANYA JIKA pengguna"
-              " secara eksplisit meminta dibuatkan surat/draf/perjanjian (atau"
-              " menjawab 'ya/buatkan' atas tawaranmu), tuliskan pengantar"
-              " singkat lalu apit isi surat bersih di antara ===MULAI_SURAT==="
-              " dan ===AKHIR_SURAT=== (berhenti di kalimat penutup; JANGAN"
-              " tulis tempat/tanggal/tanda tangan).\nDATA RIWAYAT: Masukkan"
-              " angka gaji, masa kerja, dan hitungan Rupiah nyata dari"
-              " riwayat ke dalam surat!\n\nRIWAYAT:\n"
-              f"{konteks}\n{teks_pdf}\nPASAL"
-              f" RUJUKAN:\n{pasal_rujukan}\n\nPERMINTAAN:\n{pertanyaan}"
-          )
-          resp = client.models.generate_content(
-              model="gemini-3.5-flash-lite", contents=[prompt] + konten_kirim
-          )
-          jawaban_teks = resp.text
-          st.markdown(jawaban_teks)
-          st.session_state.riwayat.append(
-              {"role": "assistant", "content": jawaban_teks}
-          )
-          if "===MULAI_SURAT===" in jawaban_teks:
-            st.session_state.teks_terakhir = jawaban_teks
+            prompt = (
+                "Kamu adalah Konsultan Hukum Ketenagakerjaan Indonesia di"
+                f" {NAMA_WEB}.\n{aturan_bhs}\n{aturan_peran}\nDASAR HUKUM: UU"
+                " No. 13 Tahun 2003 jo. UU No. 6 Tahun 2023 (Cipta Kerja),"
+                " Putusan MK No. 168/PUU-XXI/2023, dan PP No. 35 Tahun 2021"
+                " (gunakan isi pasal rujukan dari database, JANGAN mengarang"
+                " nomor UU yang belum disahkan dan JANGAN mengarang batas"
+                " minimal Uang Pisah jika tidak diatur PP/PKB).\nFORMAT ANGKA:"
+                " JANGAN gunakan simbol $ atau rumus LaTeX seperti \\frac;"
+                " tulis rumus dengan tanda biasa seperti (5/25) x Rp"
+                " 6.000.000.\nATURAN ALUR KONSULTASI:\n1. Jika pengguna HANYA"
+                " bertanya, curhat, atau meminta hitungan (BELUM meminta"
+                " dibuatkan surat/perjanjian/somasi/SP), JANGAN membuat surat"
+                " dan JANGAN memakai tag ===MULAI_SURAT===. Berikan penjelasan"
+                " hukum dan rincian hitungan yang jelas, lalu di kalimat"
+                " paling akhir tawarkan: 'Apakah Anda ingin saya buatkan draf"
+                " surat resminya dalam format Word (.docx)?'\n2. HANYA JIKA"
+                " pengguna secara eksplisit meminta dibuatkan"
+                " surat/draf/perjanjian (atau menjawab 'ya/buatkan' atas"
+                " tawaranmu), tuliskan pengantar singkat lalu apit isi surat"
+                " bersih di antara ===MULAI_SURAT=== dan ===AKHIR_SURAT==="
+                " (berhenti di kalimat penutup; JANGAN tulis"
+                " tempat/tanggal/tanda tangan).\nDATA RIWAYAT: Masukkan angka"
+                " gaji, masa kerja, dan hitungan Rupiah nyata dari riwayat ke"
+                " dalam surat!\n\nRIWAYAT:\n"
+                f"{konteks}\n{teks_pdf}\nPASAL"
+                f" RUJUKAN:\n{pasal_rujukan}\n\nPERMINTAAN:\n{pertanyaan}"
+            )
+            resp = client.models.generate_content(
+                model="gemini-3.5-flash-lite", contents=[prompt] + konten_kirim
+            )
+            jawaban_teks = resp.text
+            st.markdown(jawaban_teks)
+            st.session_state.riwayat.append(
+                {"role": "assistant", "content": jawaban_teks}
+            )
+            if "===MULAI_SURAT===" in jawaban_teks:
+              st.session_state.teks_terakhir = jawaban_teks
 
   if st.session_state.teks_terakhir:
     st.download_button(
