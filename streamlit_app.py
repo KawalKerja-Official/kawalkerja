@@ -461,3 +461,176 @@ with tab1:
               f"{konteks}\n{teks_pdf}\nPASAL"
               f" RUJUKAN:\n{pasal_rujukan}\n\nPERMINTAAN:\n{pertanyaan}"
           )
+          resp = client.models.generate_content(
+              model="gemini-3.5-flash-lite", contents=[prompt] + konten_kirim
+          )
+          jawaban_teks = resp.text
+          st.markdown(jawaban_teks)
+          st.session_state.riwayat.append(
+              {"role": "assistant", "content": jawaban_teks}
+          )
+          if "===MULAI_SURAT===" in jawaban_teks:
+            st.session_state.teks_terakhir = jawaban_teks
+
+  if st.session_state.teks_terakhir:
+    st.download_button(
+        label="Unduh Dokumen Word Resmi (.docx)",
+        data=buat_file_word(st.session_state.teks_terakhir, peran, bahasa),
+        file_name=f"Surat_Resmi_{NAMA_WEB}.docx",
+        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    )
+
+with tab2:
+  st.subheader("Kalkulator Komprehensif Pesangon, UPMK, Cuti & PKWT")
+  st.caption(
+      "Gratis tanpa batas — hitung estimasi hak normatif dalam 1 detik untuk"
+      " bahan perundingan."
+  )
+
+  k1, k2 = st.columns(2)
+  upah = k1.number_input(
+      "Total Upah Bulanan (Gaji Pokok + Tunjangan Tetap dalam Rp)",
+      min_value=0,
+      value=6000000,
+      step=100000,
+  )
+  sisa_cuti = k2.number_input(
+      "Sisa Cuti Tahunan Belum Diambil (Hari Kerja)",
+      min_value=0,
+      max_value=36,
+      value=0,
+      step=1,
+  )
+
+  masa_kerja = st.slider("Masa Kerja (Tahun)", 0.5, 25.0, 5.0, 0.5)
+  kasus = st.selectbox(
+      "Pilih Alasan PHK / Status Kontrak:",
+      [
+          "PHK Biasa / Efisiensi Mencegah Kerugian (1x UP)",
+          "PHK Efisiensi Perusahaan Merugi (0.5x UP)",
+          "PHK Pensiun (1.75x UP)",
+          "PHK Sakit Berkepanjangan / Cacat Kecelakaan Kerja (2x UP)",
+          "PHK Perusahaan Pailit / Force Majeure (0.5x UP)",
+          "Kontrak PKWT Habis / Putus (Uang Kompensasi)",
+      ],
+  )
+
+  if st.button("Hitung Estimasi Hak Sekarang", type="primary"):
+    pengali_up = 9 if masa_kerja >= 8 else int(masa_kerja) + 1
+    pengali_upmk = (
+        0
+        if masa_kerja < 3
+        else (
+            2
+            if masa_kerja < 6
+            else (
+                3
+                if masa_kerja < 9
+                else (
+                    4
+                    if masa_kerja < 12
+                    else (
+                        5
+                        if masa_kerja < 15
+                        else (
+                            6
+                            if masa_kerja < 18
+                            else (
+                                7
+                                if masa_kerja < 21
+                                else (8 if masa_kerja < 24 else 10)
+                            )
+                        )
+                    )
+                )
+            )
+        )
+    )
+    nilai_cuti = (sisa_cuti / 25.0) * upah
+
+    if "Kontrak PKWT" in kasus:
+      nilai_kompensasi = masa_kerja * upah
+      total_akhir = nilai_kompensasi + nilai_cuti
+      m1, m2, m3 = st.columns(3)
+      m1.metric("Uang Kompensasi PKWT", f"Rp {nilai_kompensasi:,.0f}")
+      m2.metric(f"Uang Sisa Cuti ({sisa_cuti} hr)", f"Rp {nilai_cuti:,.0f}")
+      m3.metric("Total Estimasi Diterima", f"Rp {total_akhir:,.0f}")
+      st.table([
+          {
+              "Komponen Hak": "Uang Kompensasi Berakhirnya PKWT",
+              "Rumus Dasar": f"{masa_kerja} thn × Rp {upah:,.0f}",
+              "Estimasi Nominal": f"Rp {nilai_kompensasi:,.0f}",
+          },
+          {
+              "Komponen Hak": "Uang Penggantian Sisa Cuti (UPH)",
+              "Rumus Dasar": f"({sisa_cuti} / 25) × Rp {upah:,.0f}",
+              "Estimasi Nominal": f"Rp {nilai_cuti:,.0f}",
+          },
+          {
+              "Komponen Hak": "TOTAL ESTIMASI HAK PKWT",
+              "Rumus Dasar": "Kompensasi + Sisa Cuti",
+              "Estimasi Nominal": f"Rp {total_akhir:,.0f}",
+          },
+      ])
+    else:
+      faktor = (
+          0.5
+          if ("Merugi" in kasus or "Pailit" in kasus)
+          else (
+              1.75
+              if "Pensiun" in kasus
+              else (2.0 if "Sakit" in kasus else 1.0)
+          )
+      )
+      nilai_up = faktor * pengali_up * upah
+      nilai_upmk = pengali_upmk * upah
+      total_akhir = nilai_up + nilai_upmk + nilai_cuti
+
+      m1, m2, m3 = st.columns(3)
+      m1.metric(f"Uang Pesangon ({faktor}x)", f"Rp {nilai_up:,.0f}")
+      m2.metric(f"UPMK ({pengali_upmk} bln)", f"Rp {nilai_upmk:,.0f}")
+      m3.metric("Total Estimasi + Cuti", f"Rp {total_akhir:,.0f}")
+
+      st.table([
+          {
+              "Komponen Hak": "Uang Pesangon (UP)",
+              "Rumus Dasar": f"{faktor} × {pengali_up} bln × Rp {upah:,.0f}",
+              "Estimasi Nominal": f"Rp {nilai_up:,.0f}",
+          },
+          {
+              "Komponen Hak": "Uang Penghargaan Masa Kerja (UPMK)",
+              "Rumus Dasar": f"{pengali_upmk} bln × Rp {upah:,.0f}",
+              "Estimasi Nominal": f"Rp {nilai_upmk:,.0f}",
+          },
+          {
+              "Komponen Hak": "Uang Penggantian Sisa Cuti (UPH)",
+              "Rumus Dasar": f"({sisa_cuti} / 25) × Rp {upah:,.0f}",
+              "Estimasi Nominal": f"Rp {nilai_cuti:,.0f}",
+          },
+          {
+              "Komponen Hak": "GRAND TOTAL ESTIMASI DITERIMA",
+              "Rumus Dasar": "UP + UPMK + Sisa Cuti",
+              "Estimasi Nominal": f"Rp {total_akhir:,.0f}",
+          },
+      ])
+
+with tab3:
+  st.markdown(f"""
+### Masukan, Lapor Error & Kerja Sama Iklan
+- **Formulir Kritik, Saran & Pasang Iklan Banner:** [Klik di Sini untuk Mengisi Formulir {NAMA_WEB}]({LINK_GOOGLE_FORM})
+- **Email Administrasi:** `{EMAIL_ADMIN}`
+---
+### Syarat, Ketentuan & Kebijakan Privasi
+1. **Edukasi & Administrasi Hukum:** {NAMA_WEB} adalah asisten berbasis AI untuk edukasi aturan ketenagakerjaan Indonesia dan penyusunan draf awal surat, bukan pengganti advokat berlisensi maupun mediator Disnaker.
+2. **Tanggung Jawab Pengguna:** Pengguna wajib memeriksa kembali serta melengkapi data identitas di draf surat sebelum digunakan secara resmi.
+3. **Perlindungan Privasi (UU PDP):** Seluruh file foto/PDF yang diunggah diproses sementara di memori dan **tidak disimpan di server**.
+""")
+
+st.info(
+    "⚖️ **Disclaimer Hukum:** Informasi dan draf dokumen di KawalKerja"
+    " bersifat edukasi & bantuan administrasi berdasarkan regulasi"
+    " ketenagakerjaan Indonesia, bukan nasihat hukum resmi advokat maupun"
+    " keputusan mengikat Disnaker/PHI. Selalu periksa kembali data sebelum"
+    " digunakan."
+)
+st.markdown(IKLAN_BAWAH_HTML, unsafe_allow_html=True)
