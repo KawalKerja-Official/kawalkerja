@@ -10,16 +10,36 @@ BATAS_GLOBAL_HARIAN = 250
 JEDA_ANTAR_TANYA_DETIK = 5
 MAKS_KARAKTER_PESAN = 1000
 
-IKLAN_ATAS_HTML = f"""
-<div style="background:#f8fafc;border:1px dashed #94a3b8;border-radius:8px;padding:10px;text-align:center;margin-bottom:10px;font-size:13px;color:#475569;">
-  <strong>[SLOT IKLAN UTAMA 728x90]</strong> — Ruang Promosi Layanan Hukum, HRIS / Absensi, & Lowongan Kerja.
-  <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#2563eb;font-weight:bold;">Pasang Iklan di Sini</a>
+STYLE_IKLAN_HTML = """
+<style>
+@keyframes geserIklan {
+  0%, 30% { transform: translateY(0%); }
+  33%, 63% { transform: translateY(-33.33%); }
+  66%, 96% { transform: translateY(-66.66%); }
+  100% { transform: translateY(0%); }
+}
+.wadah-iklan { height: 52px; overflow: hidden; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px; margin: 10px 0; }
+.daftar-iklan { animation: geserIklan 12s infinite ease-in-out; }
+.item-iklan { height: 52px; display:flex; align-items:center; justify-content:center; padding:0 10px; font-size:13px; color:#475569; text-align:center; line-height:1.3; }
+</style>
+"""
+
+IKLAN_ATAS_HTML = f"""{STYLE_IKLAN_HTML}
+<div class="wadah-iklan">
+  <div class="daftar-iklan">
+    <div class="item-iklan"><div><strong>[SPONSOR UTAMA 1]</strong> Konsultan Hukum & Pendampingan Sidang PHI — <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#047857;font-weight:bold;">Pasang Iklan</a></div></div>
+    <div class="item-iklan"><div><strong>[SPONSOR UTAMA 2]</strong> Aplikasi HRIS, Payroll & Absensi Online UMKM — <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#047857;font-weight:bold;">Pasang Iklan</a></div></div>
+    <div class="item-iklan"><div><strong>[SPONSOR UTAMA 3]</strong> Info Lowongan Kerja & Pelatihan Sertifikasi HRD — <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#047857;font-weight:bold;">Pasang Iklan</a></div></div>
+  </div>
 </div>
 """
 
 IKLAN_BAWAH_HTML = f"""
-<div style="background:#f8fafc;border:1px dashed #94a3b8;border-radius:8px;padding:12px;text-align:center;margin-top:14px;font-size:13px;color:#475569;">
-  <strong>[SLOT SPONSOR PARTNER]</strong> — Butuh Pendampingan Sidang PHI atau Konsultan HRD?
-  <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#2563eb;font-weight:bold;">Ajukan Penawaran Sponsor</a>
+<div class="wadah-iklan">
+  <div class="daftar-iklan">
+    <div class="item-iklan"><div><strong>[PARTNER HUKUM]</strong> Butuh Kuasa Hukum Mediasi Disnaker / PHI? — <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#047857;font-weight:bold;">Ajukan Partner</a></div></div>
+    <div class="item-iklan"><div><strong>[PARTNER HR & REKRUTMEN]</strong> Promosikan Jasa Headhunter & Psikotes di Sini — <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#047857;font-weight:bold;">Ajukan Partner</a></div></div>
+    <div class="item-iklan"><div><strong>[PARTNER UMKM]</strong> Layanan Pembuatan SOP & Peraturan Perusahaan — <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#047857;font-weight:bold;">Ajukan Partner</a></div></div>
+  </div>
 </div>
 """
