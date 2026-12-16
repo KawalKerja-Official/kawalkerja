@@ -334,12 +334,16 @@ peran = col1.radio(
     horizontal=True,
 )
 
-if is_en:
-    st.caption(
-        "Indonesian Labor Law Assistant, Severance Calculator & Official"
-        " Letter Drafter — 100% Free (Uploaded files are deleted immediately"
-        " after analysis)"
+st.caption(
+    "Indonesian Labor Law Assistant, Severance Calculator & Official Letter"
+    " Drafter — 100% Free (Uploaded files are deleted immediately after"
+    " analysis)"
+    if is_en
+    else (
+        "Teman Diskusi Aturan Kerja, Hitung Pesangon, & Draf Surat Resmi —"
+        " Gratis 100% (File unggahan langsung dihapus setelah dianalisis)"
     )
+)
 
 tab1, tab2, tab3 = st.tabs(
     [
