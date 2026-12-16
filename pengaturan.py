@@ -27,7 +27,7 @@ STYLE_IKLAN_HTML = """
 IKLAN_ATAS_HTML = f"""{STYLE_IKLAN_HTML}
 <div class="wadah-iklan">
   <div class="daftar-iklan">
-    <div class="item-iklan"><div><strong>[SPONSOR UTAMA 1]</strong> Konsultan Hukum & Pendampingan Sidang PHI — <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#047857;font-weight:bold;">Pasang Iklan</a></div></div>
+    <div class="item-iklan"><div><strong>[PARTNER KOPI]</strong> Kadra Coffee — Teman Ngopi Sambil Cek Aturan Kerja — <a href="https://instagram.com/kadra_coffee" target="_blank" style="color:#047857;font-weight:bold;">Intip @kadra_coffee</a></div></div>
     <div class="item-iklan"><div><strong>[SPONSOR UTAMA 2]</strong> Aplikasi HRIS, Payroll & Absensi Online UMKM — <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#047857;font-weight:bold;">Pasang Iklan</a></div></div>
     <div class="item-iklan"><div><strong>[SPONSOR UTAMA 3]</strong> Info Lowongan Kerja & Pelatihan Sertifikasi HRD — <a href="{LINK_GOOGLE_FORM}" target="_blank" style="color:#047857;font-weight:bold;">Pasang Iklan</a></div></div>
   </div>
