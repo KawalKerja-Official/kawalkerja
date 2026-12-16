@@ -18,9 +18,11 @@ STYLE_IKLAN_HTML = """
   66%, 96% { transform: translateY(-66.66%); }
   100% { transform: translateY(0%); }
 }
-.wadah-iklan { height: 52px; overflow: hidden; background:#f8fafc; border:1px dashed #94a3b8; border-radius:8px; margin: 10px 0; }
+.wadah-iklan { height: 74px; overflow: hidden; background: linear-gradient(90deg, #ecfdf5 0%, #fefce8 100%); border: 1.5px solid #10b981; border-radius: 12px; margin: 10px 0; box-shadow: 0 2px 6px rgba(4, 120, 87, 0.08); }
 .daftar-iklan { animation: geserIklan 12s infinite ease-in-out; }
-.item-iklan { height: 52px; display:flex; align-items:center; justify-content:center; padding:0 10px; font-size:13px; color:#475569; text-align:center; line-height:1.3; }
+.item-iklan { height: 74px; display: flex; align-items: center; justify-content: center; padding: 0 16px; font-size: 14.5px; color: #0f172a; text-align: center; line-height: 1.4; }
+.item-iklan strong { background: #047857; color: #ffffff; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; letter-spacing: 0.4px; margin-right: 6px; }
+.item-iklan a { display: inline-block; background: #d97706; color: #ffffff !important; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: bold; text-decoration: none; margin-left: 6px; }
 </style>
 """
 
