@@ -526,12 +526,19 @@ with tab1:
                             f"\nRIWAYAT:\n{konteks}\n{teks_pdf}\nPASAL RUJUKAN:\n{pasal_rujukan}\n\nPERMINTAAN:\n{pertanyaan}",
                         ]
                         prompt = "\n".join(baris_prompt)
-                        resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=[prompt] + konten_kirim)
-                        jawaban_teks = resp.text
-                        st.markdown(jawaban_teks)
-                        st.session_state.riwayat.append({"role": "assistant", "content": jawaban_teks})
-                        if "===MULAI_SURAT===" in jawaban_teks:
-                            st.session_state.teks_terakhir = jawaban_teks
+                        try:
+                            try:
+                                resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=[prompt] + konten_kirim)
+                            except Exception:
+                                time.sleep(2)
+                                resp = client.models.generate_content(model="gemini-2.5-flash", contents=[prompt] + konten_kirim)
+                            jawaban_teks = resp.text
+                            st.markdown(jawaban_teks)
+                            st.session_state.riwayat.append({"role": "assistant", "content": jawaban_teks})
+                            if "===MULAI_SURAT===" in jawaban_teks:
+                                st.session_state.teks_terakhir = jawaban_teks
+                        except Exception:
+                            st.warning("Server AI sedang sibuk sesaat, silakan kirim ulang beberapa detik lagi.")
 
     if st.session_state.teks_terakhir:
         st.download_button(
