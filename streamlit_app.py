@@ -123,6 +123,7 @@ def tambah_paragraf_final(
 
 
 def buat_file_word(teks_penuh, peran_aktif, bahasa_aktif):
+  teks_penuh = (teks_penuh or "").replace("*", "")
   is_en = "English" in (bahasa_aktif or "")
   doc = Document()
   for section in doc.sections:
@@ -308,10 +309,6 @@ def buat_file_word(teks_penuh, peran_aktif, bahasa_aktif):
 
 st.markdown(IKLAN_ATAS_HTML, unsafe_allow_html=True)
 st.title(NAMA_WEB)
-st.caption(
-    f"{TAGLINE_WEB} — Gratis 100% (File unggahan langsung dihapus setelah"
-    " dianalisis)"
-)
 
 if "riwayat" not in st.session_state:
   st.session_state.riwayat = []
@@ -321,18 +318,21 @@ if "jumlah_tanya" not in st.session_state:
   st.session_state.jumlah_tanya = 0
 
 col1, col2 = st.columns(2)
-peran = col1.radio(
-    "Pilih Peran / Role:",
-    ["Saya Pekerja / Buruh", "Saya Pengusaha / HRD"],
-    horizontal=True,
-)
 bahasa = col2.radio(
     "Pilih Bahasa / Language:",
     ["Bahasa Indonesia", "English (Expat / PMA)", "Bilingual (ID & EN)"],
     horizontal=True,
 )
-
 is_en = bahasa == "English (Expat / PMA)"
+peran = col1.radio(
+    "Role:" if is_en else "Pilih Peran:",
+    (
+        ["Employee / Worker", "Employer / HR"]
+        if is_en
+        else ["Saya Pekerja / Buruh", "Saya Pengusaha / HRD"]
+    ),
+    horizontal=True,
+)
 
 if is_en:
     st.caption(
@@ -496,7 +496,7 @@ with tab1:
                             " pengguna memang terkait kontrak PKWT, jangan"
                             " masukkan ke surat jika pengguna sudah karyawan"
                             " tetap/PKWTT)."
-                            if "Pekerja" in peran
+                            if "Pekerja" in peran or "Employee" in peran
                             else (
                                 "PERAN: PENGUSAHA/HRD (fokus kepatuhan hukum,"
                                 " prosedur SP1-SP3 / skorsing / PHK yang sah,"
@@ -512,7 +512,7 @@ with tab1:
                             "ATURAN LENGKAP KASUS POPULER & UPDATE 2026:",
                             "- PKWT, IJAZAH & ALIH DAYA (UU No. 27 Tahun 2026 & Permenaker No. 7 Tahun 2026): Kontrak PKWT maksimal 2 tahun dan hanya dapat diperpanjang 2 kali (masing-masing maks. 1 tahun, total maks. 4 tahun); pemberi kerja dilarang menahan ijazah/dokumen pribadi pekerja sebagai jaminan; pekerjaan alih daya (outsourcing) dibatasi pada kegiatan penunjang dan wajib dicatatkan ke Disnaker.",
                             "- BPJS & PAKLARING (UU No. 24 Tahun 2011, Perpres No. 59 Tahun 2024, PP No. 6 Tahun 2025): JHT cair 100% setelah 1 bulan status nonaktif (PHK maupun resign); JKP memberi 60% upah (plafon upah Rp 5 juta) selama 6 bulan khusus korban PHK (bukan resign) dengan masa iur min. 12 bulan dalam 24 bulan terakhir (jika perusahaan menunggak iuran, wajib menalangi lebih dulu); plafon upah JP 2026 = Rp 11.086.300/bulan; BPJS Kesehatan tetap aktif 6 bulan pasca-PHK tanpa iuran; perusahaan wajib menerbitkan Paklaring & menonaktifkan BPJS saat hubungan kerja berakhir.",
-                            "- PAJAK JHT & PESANGON (PP No. 68 Tahun 2009): Pencairan JHT sekaligus dikenai PPh 21 Final 0% s.d. Rp 50 juta dan 5% di atas Rp 50 juta. Gabungan Uang Pesangon, UPMK, dan UPH yang dibayar sekaligus dikenai PPh 21 Final berlapis: 0% (s.d. Rp 50 juta), 5% (>Rp 50 juta s.d. Rp 100 juta), 15% (>Rp 100 juta s.d. Rp 500 juta), dan 25% (>Rp 500 juta); pembayaran melewati tahun kedua kalender dikenai tarif Pasal 17 UU PPh.",
+                            "- PAJAK JHT & PESANGON (PP No. 68 Tahun 2009): Pencairan JHT sekaligus dikenai PPh 21 Final 0% s.d. Rp 50 juta dan 5% di atas Rp 50 juta. WAJIB gabungkan Uang Pesangon + UPMK + UPH (sisa cuti) menjadi SATU total bruto sebelum menghitung PPh 21 Final berlapis (JANGAN pisahkan UPH ke Pasal 17): 0% (s.d. Rp 50 juta), 5% (>Rp 50 juta s.d. Rp 100 juta), 15% (>Rp 100 juta s.d. Rp 500 juta), dan 25% (>Rp 500 juta); pembayaran melewati tahun kedua kalender dikenai tarif Pasal 17 UU PPh.",
                             "- THR KEAGAMAAN (Permenaker No. 6 Tahun 2016): Masa kerja >= 12 bulan = 1 bulan upah; masa kerja 1 s.d. < 12 bulan = (masa kerja / 12) x 1 bulan upah; wajib dibayar H-7. Pekerja PKWTT yang di-PHK dalam 30 hari sebelum hari raya tetap berhak atas THR (kecuali resign atau PKWT berakhir sebelum hari raya).",
                             "- LEMBUR & UPAH MINIMUM (UU No. 27 Tahun 2026 & PP No. 35 Tahun 2021): Maksimal lembur 4 jam/hari & 18 jam/minggu; upah sejam = 1/173 x upah sebulan; lembur hari kerja = 1,5x (jam ke-1) & 2x (jam berikutnya). Pengusaha wajib menyusun Struktur & Skala Upah dan dilarang membayar di bawah UMP/UMK.",
                             "- CUTI MELAHIRKAN & PERLINDUNGAN (UU No. 4 Tahun 2024 KIA & UU No. 27 Tahun 2026): Cuti melahirkan minimal 3 bulan (dapat hingga 6 bulan jika ada surat dokter dengan kondisi khusus), upah dibayar penuh bulan ke-1 s.d. ke-4 dan 75% pada bulan ke-5 & ke-6; pengusaha dilarang mem-PHK pekerja karena hamil/melahirkan.",
@@ -522,7 +522,7 @@ with tab1:
                             "ATURAN ALUR KONSULTASI:",
                             "1. Jika pengguna HANYA bertanya, curhat, atau meminta hitungan (BELUM meminta dibuatkan surat/perjanjian/somasi/SP), JANGAN membuat surat dan JANGAN memakai tag ===MULAI_SURAT===. Berikan penjelasan hukum dan rincian hitungan yang jelas, lalu di kalimat paling akhir tawarkan: 'Apakah Anda ingin saya buatkan draf surat resminya dalam format Word (.docx)?'",
                             "2. HANYA JIKA pengguna secara eksplisit meminta dibuatkan surat/draf/perjanjian (atau menjawab 'ya/buatkan' atas tawaranmu), tuliskan pengantar singkat lalu apit isi surat bersih di antara ===MULAI_SURAT=== dan ===AKHIR_SURAT=== (berhenti di kalimat penutup; JANGAN tulis tempat/tanggal/tanda tangan).",
-                            "DATA RIWAYAT: Masukkan angka gaji, masa kerja, dan hitungan Rupiah nyata dari riwayat ke dalam surat!",
+                            "DATA RIWAYAT & KUALITAS SURAT: Masukkan angka gaji, masa kerja, dan hitungan Rupiah nyata dari riwayat ke dalam surat. JANGAN mengarang nama PT, email, alamat, tanggal rapat, nomor surat, atau nama karyawan fiktif (seperti PT Sejahtera Abadi atau John Doe); gunakan placeholder kurung siku seperti [Nama Perusahaan], [Alamat Perusahaan], [Nomor Surat], [Tanggal Rapat], dan [Nama Karyawan] jika tidak disebutkan pengguna. JANGAN gunakan tanda bintang Markdown (* atau **) di dalam isi surat, gunakan ejaan baku 'penonaktifan' (bukan 'penonaktifkan'), dan JANGAN cantumkan meterai pada surat pemberitahuan/undangan sepihak.",
                             f"\nRIWAYAT:\n{konteks}\n{teks_pdf}\nPASAL RUJUKAN:\n{pasal_rujukan}\n\nPERMINTAAN:\n{pertanyaan}",
                         ]
                         prompt = "\n".join(baris_prompt)
