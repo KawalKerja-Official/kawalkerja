@@ -504,39 +504,118 @@ with tab1:
                             )
                         )
 
-                        prompt = (
-                            "Kamu adalah Konsultan Hukum Ketenagakerjaan"
-                            f" Indonesia di {NAMA_WEB}.\n{aturan_bhs}\n"
-                            f"{aturan_peran}\nDASAR HUKUM: UU No. 27 Tahun"
-                            " 2026 tentang Pelindungan Ketenagakerjaan"
-                            " (berlaku 28 Oktober 2026, menindaklanjuti"
-                            " Putusan MK No. 168/PUU-XXI/2023 dan mencabut UU"
-                            " 13/2003 serta klaster ketenagakerjaan UU"
-                            " 6/2023), PP No. 35 Tahun 2021 (masa transisi"
-                            " peraturan pelaksana), serta Permenaker No. 7"
-                            " Tahun 2026 tentang Alih Daya (gunakan isi pasal"
-                            " rujukan dari database dan JANGAN mengarang batas"
-                            " minimal Uang Pisah jika tidak diatur PP/PKB).\n"
-                            "ATURAN LENGKAP KASUS POPULER & UPDATE 2026:\n"
-                            "- PKWT, IJAZAH & ALIH DAYA (UU No. 27 Tahun 2026"
-                            " & Permenaker No. 7 Tahun 2026): Kontrak PKWT"
-                            " maksimal 2 tahun dan hanya dapat diperpanjang 2"
-                            " kali (masing-masing maks. 1 tahun, total maks. 4"
-                            " tahun); pemberi kerja dilarang menahan"
-                            " ijazah/dokumen pribadi pekerja sebagai jaminan;"
-                            " pekerjaan alih daya (outsourcing) dibatasi pada"
-                            " kegiatan penunjang dan wajib dicatatkan ke"
-                            " Disnaker.\n"
-                            "- BPJS & PAKLARING (UU No. 24 Tahun 2011,"
-                            " Perpres No. 59 Tahun 2024, PP No. 6 Tahun 2025):"
-                            " JHT cair 100% setelah 1 bulan status nonaktif"
-                            " (PHK maupun resign); JKP memberi 60% upah"
-                            " (plafon upah Rp 5 juta) selama 6 bulan khusus"
-                            " korban PHK (bukan resign) dengan masa iur min."
-                            " 12 bulan dalam 24 bulan terakhir (jika"
-                            " perusahaan menunggak iuran, wajib menalangi"
-                            " lebih dulu); plafon upah JP 2026 = Rp"
-                            " 11.086.300/bulan; BPJS Kesehatan tetap aktif 6"
-                            " bulan pasca-PHK tanpa iuran; perusahaan wajib"
-                            " menerbitkan Paklaring & menonaktifkan BPJS saat"
-                            " hubungan kerja berakhir.\n"
+                        baris_prompt = [
+                            f"Kamu adalah Konsultan Hukum Ketenagakerjaan Indonesia di {NAMA_WEB}.",
+                            aturan_bhs,
+                            aturan_peran,
+                            "DASAR HUKUM: UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan (berlaku 28 Oktober 2026, menindaklanjuti Putusan MK No. 168/PUU-XXI/2023 dan mencabut UU 13/2003 serta klaster ketenagakerjaan UU 6/2023), PP No. 35 Tahun 2021 (masa transisi peraturan pelaksana), serta Permenaker No. 7 Tahun 2026 tentang Alih Daya (gunakan isi pasal rujukan dari database dan JANGAN mengarang batas minimal Uang Pisah jika tidak diatur PP/PKB).",
+                            "ATURAN LENGKAP KASUS POPULER & UPDATE 2026:",
+                            "- PKWT, IJAZAH & ALIH DAYA (UU No. 27 Tahun 2026 & Permenaker No. 7 Tahun 2026): Kontrak PKWT maksimal 2 tahun dan hanya dapat diperpanjang 2 kali (masing-masing maks. 1 tahun, total maks. 4 tahun); pemberi kerja dilarang menahan ijazah/dokumen pribadi pekerja sebagai jaminan; pekerjaan alih daya (outsourcing) dibatasi pada kegiatan penunjang dan wajib dicatatkan ke Disnaker.",
+                            "- BPJS & PAKLARING (UU No. 24 Tahun 2011, Perpres No. 59 Tahun 2024, PP No. 6 Tahun 2025): JHT cair 100% setelah 1 bulan status nonaktif (PHK maupun resign); JKP memberi 60% upah (plafon upah Rp 5 juta) selama 6 bulan khusus korban PHK (bukan resign) dengan masa iur min. 12 bulan dalam 24 bulan terakhir (jika perusahaan menunggak iuran, wajib menalangi lebih dulu); plafon upah JP 2026 = Rp 11.086.300/bulan; BPJS Kesehatan tetap aktif 6 bulan pasca-PHK tanpa iuran; perusahaan wajib menerbitkan Paklaring & menonaktifkan BPJS saat hubungan kerja berakhir.",
+                            "- PAJAK JHT & PESANGON (PP No. 68 Tahun 2009): Pencairan JHT sekaligus dikenai PPh 21 Final 0% s.d. Rp 50 juta dan 5% di atas Rp 50 juta. Gabungan Uang Pesangon, UPMK, dan UPH yang dibayar sekaligus dikenai PPh 21 Final berlapis: 0% (s.d. Rp 50 juta), 5% (>Rp 50 juta s.d. Rp 100 juta), 15% (>Rp 100 juta s.d. Rp 500 juta), dan 25% (>Rp 500 juta); pembayaran melewati tahun kedua kalender dikenai tarif Pasal 17 UU PPh.",
+                            "- THR KEAGAMAAN (Permenaker No. 6 Tahun 2016): Masa kerja >= 12 bulan = 1 bulan upah; masa kerja 1 s.d. < 12 bulan = (masa kerja / 12) x 1 bulan upah; wajib dibayar H-7. Pekerja PKWTT yang di-PHK dalam 30 hari sebelum hari raya tetap berhak atas THR (kecuali resign atau PKWT berakhir sebelum hari raya).",
+                            "- LEMBUR & UPAH MINIMUM (UU No. 27 Tahun 2026 & PP No. 35 Tahun 2021): Maksimal lembur 4 jam/hari & 18 jam/minggu; upah sejam = 1/173 x upah sebulan; lembur hari kerja = 1,5x (jam ke-1) & 2x (jam berikutnya). Pengusaha wajib menyusun Struktur & Skala Upah dan dilarang membayar di bawah UMP/UMK.",
+                            "- CUTI MELAHIRKAN & PERLINDUNGAN (UU No. 4 Tahun 2024 KIA & UU No. 27 Tahun 2026): Cuti melahirkan minimal 3 bulan (dapat hingga 6 bulan jika ada surat dokter dengan kondisi khusus), upah dibayar penuh bulan ke-1 s.d. ke-4 dan 75% pada bulan ke-5 & ke-6; pengusaha dilarang mem-PHK pekerja karena hamil/melahirkan.",
+                            "- BSU 2026 (Permenaker No. 18 Tahun 2026): Bantuan Subsidi Upah sebesar Rp 600.000 sekaligus untuk WNI aktif BPJS Ketenagakerjaan kategori Penerima Upah (PU) s.d. Agustus 2026, bukan ASN/TNI/Polri, tidak menerima bansos lain (seperti PKH), dengan batas upah maks. Rp 3,5 juta atau sesuai UMP/UMK daerah bila di atas Rp 3,5 juta. Penetapan dan pencairan bertahap dilakukan otomatis oleh Kemnaker (bukan wewenang/pilihan HRD perusahaan).",
+                            "- PERIZINAN TKA SATU PINTU OSS (UU No. 27 Tahun 2026 Bab X & SKB 3 Menteri No. 1 Tahun 2026, berlaku 20 November 2026): Pengurusan izin TKA terintegrasi satu pintu melalui OSS (BKPM) -> pengajuan HPK & pengesahan RPTKA ber-barcode di SIAPkerja (Kemnaker) -> penerbitan Visa Kerja (VITAS) dan Izin Tinggal (ITAS/ITAP) di All Indonesia / e-Visa (Kemenimipas).",
+                            "FORMAT ANGKA: JANGAN gunakan simbol $ atau rumus LaTeX seperti \\frac; tulis rumus dengan tanda biasa seperti (5/25) x Rp 6.000.000.",
+                            "ATURAN ALUR KONSULTASI:",
+                            "1. Jika pengguna HANYA bertanya, curhat, atau meminta hitungan (BELUM meminta dibuatkan surat/perjanjian/somasi/SP), JANGAN membuat surat dan JANGAN memakai tag ===MULAI_SURAT===. Berikan penjelasan hukum dan rincian hitungan yang jelas, lalu di kalimat paling akhir tawarkan: 'Apakah Anda ingin saya buatkan draf surat resminya dalam format Word (.docx)?'",
+                            "2. HANYA JIKA pengguna secara eksplisit meminta dibuatkan surat/draf/perjanjian (atau menjawab 'ya/buatkan' atas tawaranmu), tuliskan pengantar singkat lalu apit isi surat bersih di antara ===MULAI_SURAT=== dan ===AKHIR_SURAT=== (berhenti di kalimat penutup; JANGAN tulis tempat/tanggal/tanda tangan).",
+                            "DATA RIWAYAT: Masukkan angka gaji, masa kerja, dan hitungan Rupiah nyata dari riwayat ke dalam surat!",
+                            f"\nRIWAYAT:\n{konteks}\n{teks_pdf}\nPASAL RUJUKAN:\n{pasal_rujukan}\n\nPERMINTAAN:\n{pertanyaan}",
+                        ]
+                        prompt = "\n".join(baris_prompt)
+                        resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=[prompt] + konten_kirim)
+                        jawaban_teks = resp.text
+                        st.markdown(jawaban_teks)
+                        st.session_state.riwayat.append({"role": "assistant", "content": jawaban_teks})
+                        if "===MULAI_SURAT===" in jawaban_teks:
+                            st.session_state.teks_terakhir = jawaban_teks
+
+    if st.session_state.teks_terakhir:
+        st.download_button(
+            label="Download Official Word Document (.docx)" if is_en else "Unduh Dokumen Word Resmi (.docx)",
+            data=buat_file_word(st.session_state.teks_terakhir, peran, bahasa),
+            file_name=f"Official_Letter_{NAMA_WEB}.docx" if is_en else f"Surat_Resmi_{NAMA_WEB}.docx",
+            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        )
+
+with tab2:
+    st.subheader("Comprehensive Severance, Service Pay, Leave & PKWT Calculator" if is_en else "Kalkulator Komprehensif Pesangon, UPMK, Cuti & PKWT")
+    st.caption("Unlimited & free — calculate statutory Indonesian labor entitlements and net payout after Final PPh 21 in 1 second." if is_en else "Gratis tanpa batas — hitung estimasi hak normatif dan uang bersih setelah PPh 21 Final dalam 1 detik.")
+    k1, k2 = st.columns(2)
+    upah = k1.number_input("Total Monthly Wage (Basic Salary + Fixed Allowances in IDR)" if is_en else "Total Upah Bulanan (Gaji Pokok + Tunjangan Tetap dalam Rp)", min_value=0, value=6000000, step=100000)
+    sisa_cuti = k2.number_input("Unused Annual Leave (Working Days)" if is_en else "Sisa Cuti Tahunan Belum Diambil (Hari Kerja)", min_value=0, max_value=36, value=0, step=1)
+    masa_kerja = st.slider("Years of Service" if is_en else "Masa Kerja (Tahun)", 0.5, 25.0, 5.0, 0.5)
+    opsi_kasus = (
+        ["Standard Termination / Efficiency to Prevent Loss (1x UP)", "Termination Due to Company Losses (0.5x UP)", "Retirement Termination (1.75x UP)", "Prolonged Illness / Work Accident Disability (2x UP)", "Company Bankruptcy / Force Majeure (0.5x UP)", "Fixed-Term Contract (PKWT) Expiration (Compensation Pay)"]
+        if is_en else
+        ["PHK Biasa / Efisiensi Mencegah Kerugian (1x UP)", "PHK Efisiensi Perusahaan Merugi (0.5x UP)", "PHK Pensiun (1.75x UP)", "PHK Sakit Berkepanjangan / Cacat Kecelakaan Kerja (2x UP)", "PHK Perusahaan Pailit / Force Majeure (0.5x UP)", "Kontrak PKWT Habis / Putus (Uang Kompensasi)"]
+    )
+    kasus = st.selectbox("Select Termination Reason / Contract Status:" if is_en else "Pilih Alasan PHK / Status Kontrak:", opsi_kasus)
+    if st.button("Calculate Entitlements Now" if is_en else "Hitung Estimasi Hak Sekarang", type="primary"):
+        pengali_up = 9 if masa_kerja >= 8 else int(masa_kerja) + 1
+        pengali_upmk = next((p for b, p in [(3, 0), (6, 2), (9, 3), (12, 4), (15, 5), (18, 6), (21, 7), (24, 8)] if masa_kerja < b), 10)
+        nilai_cuti = (sisa_cuti / 25.0) * upah
+        if "PKWT" in kasus:
+            nilai_kompensasi = masa_kerja * upah
+            total_akhir = nilai_kompensasi + nilai_cuti
+            st.success(f"Estimated PKWT payout: **Rp {total_akhir:,.0f}** (compensation Rp {nilai_kompensasi:,.0f} + unused leave Rp {nilai_cuti:,.0f})." if is_en else f"Estimasi hak PKWT diterima: **Rp {total_akhir:,.0f}** (kompensasi Rp {nilai_kompensasi:,.0f} + sisa cuti Rp {nilai_cuti:,.0f}).")
+            m1, m2, m3 = st.columns(3)
+            m1.metric("PKWT Compensation Pay" if is_en else "Uang Kompensasi PKWT", f"Rp {nilai_kompensasi:,.0f}")
+            m2.metric(f"Unused Leave ({sisa_cuti} days)" if is_en else f"Uang Sisa Cuti ({sisa_cuti} hr)", f"Rp {nilai_cuti:,.0f}")
+            m3.metric("Total Estimated Payout" if is_en else "Total Estimasi Diterima", f"Rp {total_akhir:,.0f}")
+            st.table([
+                {"Component" if is_en else "Komponen Hak": "PKWT End-of-Contract Compensation" if is_en else "Uang Kompensasi Berakhirnya PKWT", "Formula" if is_en else "Rumus Dasar": f"{masa_kerja} yrs x Rp {upah:,.0f}" if is_en else f"{masa_kerja} thn x Rp {upah:,.0f}", "Estimated Amount" if is_en else "Estimasi Nominal": f"Rp {nilai_kompensasi:,.0f}"},
+                {"Component" if is_en else "Komponen Hak": "Unused Annual Leave Compensation (UPH)" if is_en else "Uang Penggantian Sisa Cuti (UPH)", "Formula" if is_en else "Rumus Dasar": f"({sisa_cuti} / 25) x Rp {upah:,.0f}", "Estimated Amount" if is_en else "Estimasi Nominal": f"Rp {nilai_cuti:,.0f}"},
+                {"Component" if is_en else "Komponen Hak": "TOTAL ESTIMATED PKWT PAYOUT" if is_en else "TOTAL ESTIMASI HAK PKWT", "Formula" if is_en else "Rumus Dasar": "Compensation + Unused Leave" if is_en else "Kompensasi + Sisa Cuti", "Estimated Amount" if is_en else "Estimasi Nominal": f"Rp {total_akhir:,.0f}"},
+            ])
+        else:
+            faktor = 0.5 if any(k in kasus for k in ("Merugi", "Pailit", "Losses", "Bankruptcy")) else (1.75 if ("Pensiun" in kasus or "Retirement" in kasus) else (2.0 if ("Sakit" in kasus or "Illness" in kasus) else 1.0))
+            nilai_up = faktor * pengali_up * upah
+            nilai_upmk = pengali_upmk * upah
+            total_bruto = nilai_up + nilai_upmk + nilai_cuti
+            pajak_pesangon = max(0, min(total_bruto, 100_000_000) - 50_000_000) * 0.05 + max(0, min(total_bruto, 500_000_000) - 100_000_000) * 0.15 + max(0, total_bruto - 500_000_000) * 0.25
+            total_bersih = total_bruto - pajak_pesangon
+            st.success(f"Estimated net take-home payout: **Rp {total_bersih:,.0f}** (from Rp {total_bruto:,.0f} gross minus Rp {pajak_pesangon:,.0f} Final PPh 21)." if is_en else f"Estimasi uang bersih masuk rekening: **Rp {total_bersih:,.0f}** (dari total bruto Rp {total_bruto:,.0f} dikurangi PPh 21 Final Rp {pajak_pesangon:,.0f}).")
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Total Gross Entitlement" if is_en else "Total Hak (Bruto)", f"Rp {total_bruto:,.0f}")
+            m2.metric("Final PPh 21 Deduction" if is_en else "Potongan PPh 21 Final", f"Rp {pajak_pesangon:,.0f}")
+            m3.metric("Net Payout Received" if is_en else "Uang Bersih Diterima", f"Rp {total_bersih:,.0f}")
+            st.table([
+                {"Component" if is_en else "Komponen Hak": "Severance Pay (Uang Pesangon / UP)" if is_en else "Uang Pesangon (UP)", "Formula" if is_en else "Rumus Dasar": f"{faktor} x {pengali_up} mos x Rp {upah:,.0f}" if is_en else f"{faktor} x {pengali_up} bln x Rp {upah:,.0f}", "Estimated Amount" if is_en else "Estimasi Nominal": f"Rp {nilai_up:,.0f}"},
+                {"Component" if is_en else "Komponen Hak": "Long Service Pay (UPMK)" if is_en else "Uang Penghargaan Masa Kerja (UPMK)", "Formula" if is_en else "Rumus Dasar": f"{pengali_upmk} mos x Rp {upah:,.0f}" if is_en else f"{pengali_upmk} bln x Rp {upah:,.0f}", "Estimated Amount" if is_en else "Estimasi Nominal": f"Rp {nilai_upmk:,.0f}"},
+                {"Component" if is_en else "Komponen Hak": "Unused Annual Leave Compensation (UPH)" if is_en else "Uang Penggantian Sisa Cuti (UPH)", "Formula" if is_en else "Rumus Dasar": f"({sisa_cuti} / 25) x Rp {upah:,.0f}", "Estimated Amount" if is_en else "Estimasi Nominal": f"Rp {nilai_cuti:,.0f}"},
+                {"Component" if is_en else "Komponen Hak": "Total Gross (Before Tax)" if is_en else "Total Bruto (Sebelum Pajak)", "Formula" if is_en else "Rumus Dasar": "UP + UPMK + Unused Leave" if is_en else "UP + UPMK + Sisa Cuti", "Estimated Amount" if is_en else "Estimasi Nominal": f"Rp {total_bruto:,.0f}"},
+                {"Component" if is_en else "Komponen Hak": "Final PPh 21 Tax (GR 68/2009)" if is_en else "Potongan PPh 21 Final (PP 68/2009)", "Formula" if is_en else "Rumus Dasar": "0% / 5% / 15% / 25% (lump-sum)" if is_en else "0% / 5% / 15% / 25% (dibayar sekaligus)", "Estimated Amount" if is_en else "Estimasi Nominal": f"- Rp {pajak_pesangon:,.0f}"},
+                {"Component" if is_en else "Komponen Hak": "ESTIMATED NET PAYOUT" if is_en else "ESTIMASI BERSIH MASUK REKENING", "Formula" if is_en else "Rumus Dasar": "Total Gross - Final PPh 21" if is_en else "Total Bruto - PPh 21 Final", "Estimated Amount" if is_en else "Estimasi Nominal": f"Rp {total_bersih:,.0f}"},
+            ])
+            st.caption("Note: Calculated for lump-sum payouts (or paid within max. 2 calendar years) under GR No. 68/2009. Final salary, THR, and bonuses are taxed separately by HR." if is_en else "Catatan: Dihitung untuk pembayaran sekaligus (atau maks. dalam 2 tahun kalender) sesuai PP No. 68 Tahun 2009. Gaji terakhir, THR, dan bonus dipotong pajak terpisah oleh HRD.")
+
+with tab3:
+    link_en = f"[Click Here to Open {NAMA_WEB} Form]({LINK_GOOGLE_FORM})"
+    link_id = f"[Klik di Sini untuk Mengisi Formulir {NAMA_WEB}]({LINK_GOOGLE_FORM})"
+    if is_en:
+        st.markdown(
+            "### Feedback, Bug Reports & Advertising Partnerships\n"
+            f"- **Feedback, Suggestions & Banner Ad Inquiries:** {link_en}\n"
+            f"- **Administration Email:** `{EMAIL_ADMIN}`\n\n---\n\n"
+            "### Terms of Service & Privacy Policy\n"
+            f"1. **Legal Education & Administrative Assistance:** {NAMA_WEB} is an AI-powered assistant for Indonesian labor law education and initial document drafting, not a substitute for a licensed advocate or Manpower Office (Disnaker) mediator.\n"
+            "2. **User Responsibility:** Users must review and complete all personal/company details in generated drafts before official use.\n"
+            "3. **Data Privacy Protection (PDP Law):** Uploaded photos and PDFs are processed temporarily in memory and **never stored on our servers**."
+        )
+    else:
+        st.markdown(
+            "### Masukan, Lapor Error & Kerja Sama Iklan\n"
+            f"- **Formulir Kritik, Saran & Pasang Iklan Banner:** {link_id}\n"
+            f"- **Email Administrasi:** `{EMAIL_ADMIN}`\n\n---\n\n"
+            "### Syarat, Ketentuan & Kebijakan Privasi\n"
+            f"1. **Edukasi & Administrasi Hukum:** {NAMA_WEB} adalah asisten berbasis AI untuk edukasi aturan ketenagakerjaan Indonesia dan penyusunan draf awal surat, bukan pengganti advokat berlisensi maupun mediator Disnaker.\n"
+            "2. **Tanggung Jawab Pengguna:** Pengguna wajib memeriksa kembali serta melengkapi data identitas di draf surat sebelum digunakan secara resmi.\n"
+            "3. **Perlindungan Privasi (UU PDP):** Seluruh file foto/PDF yang diunggah diproses sementara di memori dan **tidak disimpan di server**."
+        )
+
+st.info("⚖️ **Legal Disclaimer:** Information and document drafts on KawalKerja are for educational & administrative assistance based on Indonesian labor regulations, not formal legal advice from a licensed attorney or binding Disnaker/IRC rulings. Always verify all details before official use." if is_en else "⚖️ **Disclaimer Hukum:** Informasi dan draf dokumen di KawalKerja bersifat edukasi & bantuan administrasi berdasarkan regulasi ketenagakerjaan Indonesia, bukan nasihat hukum resmi advokat maupun keputusan mengikat Disnaker/PHI. Selalu periksa kembali data sebelum digunakan.")
+st.markdown(IKLAN_BAWAH_HTML, unsafe_allow_html=True)
