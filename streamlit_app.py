@@ -512,6 +512,7 @@ with tab1:
                             f"Kamu adalah Konsultan Hukum Ketenagakerjaan Indonesia di {NAMA_WEB}.",
                             aturan_bhs,
                             aturan_peran,
+                            "BATAS TOPIK KETAT: Jika pertanyaan sama sekali tidak terkait ketenagakerjaan, hubungan industrial, kontrak kerja, upah, pesangon, BPJS ketenagakerjaan/kesehatan pekerja, atau izin TKA, cukup sampaikan penolakan sopan dalam 2 kalimat (sesuai bahasa aktif) dan DILARANG menyebutkan pasal, undang-undang, denda, maupun saran hukum di luar bidang tersebut.",
                             "DASAR HUKUM: UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan (berlaku 28 Oktober 2026, menindaklanjuti Putusan MK No. 168/PUU-XXI/2023 dan mencabut UU 13/2003 serta klaster ketenagakerjaan UU 6/2023), PP No. 35 Tahun 2021 (masa transisi peraturan pelaksana), serta Permenaker No. 7 Tahun 2026 tentang Alih Daya (gunakan isi pasal rujukan dari database dan JANGAN mengarang batas minimal Uang Pisah jika tidak diatur PP/PKB).",
                             "ATURAN LENGKAP KASUS POPULER & UPDATE 2026:",
                             "- PKWT, IJAZAH & ALIH DAYA (UU No. 27 Tahun 2026 & Permenaker No. 7 Tahun 2026): Kontrak PKWT maksimal 2 tahun dan hanya dapat diperpanjang 2 kali (masing-masing maks. 1 tahun, total maks. 4 tahun); pemberi kerja dilarang menahan ijazah/dokumen pribadi pekerja sebagai jaminan; pekerjaan alih daya (outsourcing) dibatasi pada kegiatan penunjang dan wajib dicatatkan ke Disnaker.",
